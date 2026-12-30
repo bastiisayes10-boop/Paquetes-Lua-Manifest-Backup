@@ -1,8 +1,8 @@
 #requires -Version 5.1
 [CmdletBinding()]
-param([switch]$ReiniciarSteam,[string]$Referencia,[ValidatePattern('^[A-Za-z0-9_-]{1,80}$')][string]$Cliente,[switch]$EnviarNatbox,[string]$Registro,[switch]$SoloErrores,[string]$Buscar,[string[]]$Ruta,[string]$Salida = "$env:LOCALAPPDATA\BastissSteam\Informes")
+param([switch]$ReiniciarSteam,[string]$Referencia,[string]$Cliente,[switch]$EnviarNatbox,[string]$Registro,[switch]$SoloErrores,[string]$Buscar,[string[]]$Ruta,[string]$Salida = "$env:LOCALAPPDATA\BastissSteam\Informes")
 & {
-$contador=[pscustomobject]@{valor=0}
+if($Cliente -and $Cliente -notmatch '\A[A-Za-z0-9_-]{1,80}\z'){throw "Codigo de cliente invalido"};$contador=[pscustomobject]@{valor=0}
 $ErrorActionPreference='Stop'
 
 trap { Write-Host "No se pudo completar la revisi$([char]243)n. Comprob$([char]225) que puedas abrir el archivo y guardar el informe." -ForegroundColor Yellow; if($PSCommandPath){exit 1};return }
